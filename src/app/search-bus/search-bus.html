@@ -1,0 +1,58 @@
+<div class="ui raised segment">
+    <h2 class="ui header">Search for Bus</h2>
+    <form [formGroup]="searchBusForm" (ngSubmit)="onSubmit(searchBusForm.value)" class="ui form error">
+        <div class="field" [class.error]="!searchBusForm.valid">
+            <label for="searchKey">By {{searchType}}</label>
+            <input type="text" id="searchKey" formControlName="searchKey">
+        </div>
+
+        <div class="ui error message" *ngIf="searchBusForm.controls['searchKey'].hasError('required')">
+            Please enter {{searchType}}
+        </div>
+
+        <div *ngIf="searchBusForm.valid">
+            <button type="submit" class="ui button">Submit</button>
+        </div>
+    </form>
+
+    <div>
+        {{ serverData | json }}
+    </div>
+
+    <p></p>
+    <div>
+        <table class="ui celled striped table">
+            <thead>
+                <tr>
+                    <th>Route</th>
+                    <th>Fare</th>
+                    <th>Start Point</th>
+                    <th>End Point</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (bus of serverDataArr; track bus) {
+                <tr>
+                    <td>{{bus.routeNumber}}</td>
+                    <td>{{bus.fare}}</td>
+                    <td>{{bus.startPoint}}</td>
+                    <td>{{bus.endPoint}}</td>
+                    <td>
+                        <button (click)="deleteButtonHandler(bus)">
+                            Delete
+                        </button>
+                    </td>
+                    <td>
+                        <button (click)="editButtonHandler(bus)">
+                            Edit
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+
+</div>

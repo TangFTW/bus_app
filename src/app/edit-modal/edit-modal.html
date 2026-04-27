@@ -1,0 +1,51 @@
+<div style="margin: 10px;">
+    <h2 class="ui header">Edit Bus Route</h2>
+    <form [formGroup]="editBusForm" (ngSubmit)="onSubmit(editBusForm.value)" class="ui form">
+       
+        <div class="field" [class.error]="!editBusForm.controls['routeNumber'].valid">
+            <label for="routeNumber">Route Number</label>
+            <input type="text" 
+              id="routeNumber" 
+              formControlName="routeNumber"
+             readonly>
+              <div *ngIf="!editBusForm.controls['routeNumber'].valid"
+                  class="ui error message">Route Number must be entered</div>
+          </div>
+    
+          <div class="field" [class.error]="!editBusForm.controls['fare'].valid">
+            <label for="fare">Fare</label>
+            <input type="text" 
+              id="fare" 
+              formControlName="fare"
+             >
+          </div>
+    
+          <div class="field" [class.error]="!editBusForm.controls['startPoint'].valid">
+            <label for="fare">Start Point</label>
+            <input type="text" 
+              id="startPoint" 
+              formControlName="startPoint"
+             >
+          </div>
+    
+          <div class="field" [class.error]="!editBusForm.controls['endPoint'].valid">
+            <label for="endPoint">End Point</label>
+            <input type="text" 
+              id="endPoint" 
+              formControlName="endPoint"
+             >
+          </div>
+    
+        <button type="submit" class="ui button">Submit</button>
+        <div class="ui left pointing red basic label">
+            {{message}}
+        </div>
+
+    </form>
+
+    <div class="ui center aligned basic segment">
+        <div class="ui horizontal divider">
+            <button mat-raised-button id="modal-close-button" (click)="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>

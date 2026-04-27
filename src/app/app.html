@@ -1,0 +1,38 @@
+<div class="ui center aligned basic segment">
+  <button class="ui green button" (click)="openCreateModal()">
+    Create a New Bus Route
+  </button>
+
+  <button class="ui green button" (click)="openDeleteModal()">
+    Delete a Bus Route
+  </button>
+
+  <div class="ui horizontal divider">Search</div>
+
+  <div class="ui two column divided grid">
+    <div class="row">
+      <div class="column">
+        <p>
+          <app-search-bus searchType="Route Number" (deleteEvent)="deleteEventReceiver($event)"
+          (editEvent)="editEventReceiver($event)"></app-search-bus>
+        </p>
+      </div>
+      <div class="column">
+        <p>
+          <app-search-bus searchType="Fare" (deleteEvent)="deleteEventReceiver($event)" (editEvent)="editEventReceiver($event)"></app-search-bus>
+        </p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="column">
+        <p>
+          <app-search-bus searchType="Start Point" (deleteEvent)="deleteEventReceiver($event)" (editEvent)="editEventReceiver($event)"></app-search-bus>
+        </p>
+      </div>
+      <div class="column">
+        <p>
+          <app-search-bus searchType="End Point" (deleteEvent)="deleteEventReceiver($event)" (editEvent)="editEventReceiver($event)"></app-search-bus>
+        </p>
+      </div>
+    </div>
+  </div>

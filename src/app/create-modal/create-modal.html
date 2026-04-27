@@ -1,0 +1,39 @@
+<div style="margin: 10px;">
+    <h2 class="ui header">Create Bus Route</h2>
+
+
+    <form [formGroup]="createBusForm" (ngSubmit)="onSubmit(createBusForm.value)" class="ui form">
+        <div class="field">
+            <label for="routeNumber">Route Number</label>
+            <input type="text" id="routeNumber" formControlName="routeNumber">
+        </div>
+        <div class="field">
+            <label for="fare">Fare</label>
+            <input type="text" id="fare" placeholder="" formControlName="fare">
+        </div>
+
+        <div class="field">
+            <label for="startPoint">Start Point</label>
+            <input type="text" id="startPoint" placeholder="" formControlName="startPoint">
+        </div>
+
+        <div class="field">
+            <label for="endPoint">End Point</label>
+            <input type="text" id="endPoint" placeholder="" formControlName="endPoint">
+        </div>
+
+        <button type="submit" class="ui button">Submit</button>
+        <div class="ui left pointing red basic label">
+            {{message}}
+        </div>
+
+    </form>
+
+    <div class="ui center aligned basic segment">
+        <div class="ui horizontal divider">
+            <button mat-raised-button id="modal-close-button" (click)="closeModal()">Close</button>
+        </div>
+    </div>
+
+
+</div>
